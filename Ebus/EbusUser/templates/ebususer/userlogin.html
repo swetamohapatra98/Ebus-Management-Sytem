@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width: 400px;">
+
+        <h3 class="text-center mb-4">User Login</h3>
+
+        <form method="post" action="{% url 'userlogin' %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="uname" class="form-label">Username</label>
+                <input type="text" name="uname" id="uname"
+                       class="form-control"
+                       placeholder="Enter username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="upass" class="form-label">Password</label>
+                <input type="password" name="upass" id="upass"
+                       class="form-control"
+                       placeholder="Enter password" required>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning">
+                    Login
+                </button>
+
+                <a href="{% url 'register' %}" class="btn btn-outline-secondary">
+                    Register
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

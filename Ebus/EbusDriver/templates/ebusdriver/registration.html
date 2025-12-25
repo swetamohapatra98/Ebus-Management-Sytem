@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<style>
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: #D2DCB6;
+}
+
+fieldset {
+    max-width: 900px;
+    width: 100%;
+    background-color: #F1F3E0;
+    padding: 20px;
+    border: 2px solid #D2DCB6;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Flex wrapper for columns */
+.form-flex {
+    display: flex;
+    gap: 20px; /* space between columns */
+    flex-wrap: wrap; /* stack on small screens */
+}
+
+/* Columns */
+.column {
+    flex: 1;
+    min-width: 300px; /* responsive */
+}
+
+/* Each field inside column */
+.column p {
+    margin-bottom: 15px;
+}
+
+/* Inputs styling */
+input, select, textarea {
+    width: 100%;
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid lightgray;
+    box-sizing: border-box;
+}
+
+/* Submit button full width */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(#F1F3E0,#D2DCB6,#A1BC98,#778873);
+    cursor: pointer;
+}
+</style>
+{% endblock head %}
+
+{% block content %}
+<div class="container">
+    <fieldset>
+        <legend><h2>Registration Form</h2></legend>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- FLEX wrapper for columns -->
+            <div class="form-flex">
+                <div class="column">
+                    <h4>Account Details</h4>
+                    {% for field in form1 %}
+                        <p>
+                            {{ field.label_tag }}<br>
+                            {{ field }}
+                            {% if field.errors %}
+                                <span style="color:red;">{{ field.errors }}</span>
+                            {% endif %}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="column">
+                    <h4>Profile Details</h4>
+                    {% for field in form2 %}
+                        <p>
+                            {{ field.label_tag }}<br>
+                            {{ field }}
+                            {% if field.errors %}
+                                <span style="color:red;">{{ field.errors }}</span>
+                            {% endif %}
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div style="width:100%; margin-top:20px;">
+                <button type="submit">Submit</button>
+            </div>
+
+        </form>
+    </fieldset>
+</div>
+{% endblock %}

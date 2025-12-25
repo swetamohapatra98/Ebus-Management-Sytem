@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="mb-0">👤 User Dashboard</h3>
+                <small class="text-muted">
+                    Welcome, {{ request.user.username }}
+                </small>
+            </div>
+
+            <form method="POST" action="{% url 'user_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">
+                    🚪 Logout
+                </button>
+            </form>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="row g-4">
+
+            <!-- Profile -->
+            <div class="col-md-4">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">🙍 Profile</h5>
+                        <p class="card-text">
+                            View and update your profile details
+                        </p>
+                        <a href="{% url 'user_profile' %}" class="btn btn-outline-primary btn-sm">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Ride -->
+            <div class="col-md-4">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">🚕 Book Ride</h5>
+                        <p class="card-text">
+                            Create a new booking easily
+                        </p>
+                        <a href="{% url 'ride_booking' %}" class="btn btn-outline-success btn-sm">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Bookings -->
+            <div class="col-md-4">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">📦 My Bookings</h5>
+                        <p class="card-text">
+                            Track current & past bookings
+                        </p>
+                        <a href="{% url 'my_rides' %}" class="btn btn-outline-info btn-sm">
+                            View Bookings
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Active Booking Info -->
+        {% if bookings %}
+            {% for booking in bookings %}
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-primary text-white">
+                        Active Booking #{{ forloop.counter }}
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+                        <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+                        <p>
+                            <strong>Driver:</strong>
+                            {% if booking.driver %}
+                                {{ booking.driver.user.username }}
+                            {% else %}
+                                Not assigned yet
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info mt-4">
+                No active bookings.
+            </div>
+        {% endif %}
+
+
+
+    </div>
+</div>
+{% endblock %}

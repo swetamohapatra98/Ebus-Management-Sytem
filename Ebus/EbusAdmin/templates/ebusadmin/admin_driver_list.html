@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" >E-Bus Admin</a>
+            <div class="d-flex">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Driver Approval Dashboard</h2>
+
+    
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>License No</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for driver in drivers %}
+            <tr>
+                <td>{{ driver.user.username }}</td>
+                <td>{{ driver.user.email }}</td>
+                <td>{{ driver.phone_no }}</td>
+                <td>{{ driver.license_no }}</td>
+                <td>
+                    {% if driver.is_approved %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not driver.is_approved %}
+                        <a href="{% url 'approve_driver' driver.id %}" class="btn btn-sm btn-success">
+                            Approve
+                        </a>
+                        <a href="{% url 'reject_driver' driver.id %}" class="btn btn-sm btn-danger">
+                            Reject
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Action</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No drivers found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

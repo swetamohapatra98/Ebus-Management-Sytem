@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h3 class="mb-4">📜 My Rides</h3>
+
+    {% if rides %}
+        <table class="table table-bordered">
+            <tr>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+
+            {% for ride in rides %}
+            <tr>
+                <td>{{ ride.source }}</td>
+                <td>{{ ride.destination }}</td>
+                <td>{{ ride.travel_date }}</td>
+                <td>{{ ride.travel_time }}</td>
+                <td>{{ ride.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No rides booked yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

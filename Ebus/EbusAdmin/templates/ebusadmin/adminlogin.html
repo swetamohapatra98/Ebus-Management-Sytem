@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width: 380px;">
+
+        <h3 class="text-center mb-4 text-info">Admin Login</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="uname" class="form-label">Username</label>
+                <input type="text"
+                       name="uname"
+                       id="uname"
+                       class="form-control"
+                       placeholder="Enter admin username"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="upass" class="form-label">Password</label>
+                <input type="password"
+                       name="upass"
+                       id="upass"
+                       class="form-control"
+                       placeholder="Enter password"
+                       required>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-info">
+                    Login
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
